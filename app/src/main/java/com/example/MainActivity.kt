@@ -47,9 +47,11 @@ import com.example.ui.viewmodel.OmniViewModel
 import kotlinx.coroutines.launch
 
 import com.example.ui.screens.LocalModelsScreen
+import com.example.ui.screens.OmniOnboardingScreen
 import com.example.ui.screens.SandboxScreen
 
 enum class Screen {
+    ONBOARDING,
     CENTER,
     CHAT,
     SETTINGS,
@@ -102,9 +104,22 @@ fun OmniApp(
     val activeChatId by viewModel.activeChatId.collectAsState()
     val aiConfig by viewModel.aiConfig.collectAsState()
 
-    var currentScreen by remember { mutableStateOf(if (connections) Screen.SETTINGS else Screen.CHAT) }
-
     val context = androidx.compose.ui.platform.LocalContext.current
+    val onboardingPrefs = remember(context) {
+        context.getSharedPreferences("omni_first_run", android.content.Context.MODE_PRIVATE)
+    }
+    var onboardingComplete by remember {
+        mutableStateOf(onboardingPrefs.getBoolean("complete", false))
+    }
+    var currentScreen by remember {
+        mutableStateOf(
+            when {
+                !onboardingComplete -> Screen.ONBOARDING
+                connections -> Screen.SETTINGS
+                else -> Screen.CHAT
+            }
+        )
+    }
     LaunchedEffect(viewModel) {
         viewModel.toastEvent.collect { msg ->
             android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_LONG).show()
@@ -123,13 +138,20 @@ fun OmniApp(
     BackHandler(enabled = drawerState.isOpen || currentScreen != Screen.CHAT) {
         if (drawerState.isOpen) {
             coroutineScope.launch { drawerState.close() }
+        } else if (currentScreen == Screen.ONBOARDING) {
+            // Keep first-run setup in control until the user explicitly finishes it.
         } else if (currentScreen != Screen.CHAT) {
-            currentScreen = Screen.CHAT
+            currentScreen = if (currentScreen == Screen.SETTINGS && !onboardingComplete) {
+                Screen.ONBOARDING
+            } else {
+                Screen.CHAT
+            }
         }
     }
 
     ModalNavigationDrawer(
         drawerState = drawerState,
+        gesturesEnabled = currentScreen != Screen.ONBOARDING,
         drawerContent = {
             DrawerContent(
                 chats = chats,
@@ -172,6 +194,7 @@ fun OmniApp(
     ) {
         Scaffold(
             bottomBar = {
+                if (currentScreen != Screen.ONBOARDING) {
                 // Bottom Assistant Trigger Handle (Google Assistant style gesture pill)
                 Box(
                     modifier = Modifier
@@ -190,10 +213,20 @@ fun OmniApp(
                             .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f))
                     )
                 }
+                }
             },
             modifier = Modifier.fillMaxSize()
         ) { innerPadding ->
             when (currentScreen) {
+                Screen.ONBOARDING -> OmniOnboardingScreen(
+                    onOpenAiSetup = { currentScreen = Screen.SETTINGS },
+                    onFinishOffline = {
+                        onboardingPrefs.edit().putBoolean("complete", true).apply()
+                        onboardingComplete = true
+                        currentScreen = Screen.CENTER
+                    },
+                    modifier = Modifier.padding(innerPadding)
+                )
                 Screen.CENTER -> com.example.hub.Center(Modifier.padding(innerPadding), viewModel) { currentScreen = it }
                 Screen.CHAT -> {
                     ChatScreen(
@@ -211,7 +244,7 @@ fun OmniApp(
                 Screen.SETTINGS -> {
                     SettingsScreen(
                         viewModel = viewModel,
-                        onBack = { currentScreen = Screen.CHAT },
+                        onBack = { currentScreen = if (onboardingComplete) Screen.CHAT else Screen.ONBOARDING },
                         onOpenLocalModels = { currentScreen = Screen.LOCAL_MODELS },
                         modifier = Modifier.padding(innerPadding)
                     )
