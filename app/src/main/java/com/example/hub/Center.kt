@@ -72,7 +72,7 @@ fun TransferDraft(text: String, closed: () -> Unit = {}) {
     }
 }
 
-private val catalog = listOf(
+internal val catalog = listOf(
     Feature("Omni","SETTINGS","Подключение ИИ и настройки"),
     Feature("Omni","LOCAL_MODELS","Каталог и загрузка GGUF"),
     Feature("Omni","COMMANDS","Мои команды и сценарии"),
