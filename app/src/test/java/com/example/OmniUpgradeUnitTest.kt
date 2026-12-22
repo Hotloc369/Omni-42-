@@ -243,8 +243,9 @@ class OmniUpgradeUnitTest {
             ultraCompact = true,
             userMessageHint = "Привет! Расскажи короткий факт о космосе."
         )
+        assertTrue(casualPrompt.contains("внутри Android-приложения Omni"))
         assertFalse(casualPrompt.contains("[[ACTION:"))
-        assertTrue(casualPrompt.length < 120)
+        assertTrue(casualPrompt.length < 400)
 
         val toolPrompt = aiService.buildDeviceControlPrompt(
             config = cfg,
@@ -253,6 +254,17 @@ class OmniUpgradeUnitTest {
             userMessageHint = "Включи фонарик и поставь таймер"
         )
         assertTrue(toolPrompt.contains("[[ACTION:FLASHLIGHT_ON/OFF]]"))
+    }
+
+    @Test
+    fun `custom system prompt keeps Omni app identity and context limits`() {
+        val prompt = AiService().buildDeviceControlPrompt(
+            config = AiConfig(systemPrompt = "Отвечай одним предложением.")
+        )
+
+        assertTrue(prompt.contains("внутри Android-приложения Omni"))
+        assertTrue(prompt.contains("Отвечай одним предложением."))
+        assertTrue(prompt.contains("если они не переданы"))
     }
 
     @Test

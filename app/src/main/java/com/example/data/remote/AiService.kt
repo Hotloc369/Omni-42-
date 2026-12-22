@@ -32,6 +32,11 @@ data class ParsedAiReply(
 
 class AiService {
 
+    companion object {
+        const val APP_CONTEXT_PROMPT =
+            "Ты — ИИ-помощник внутри Android-приложения Omni. Пользователь общается с тобой в Omni; используй только переданный контекст и реально доступные инструменты. Не утверждай, что видишь экран или состояние телефона, если они не переданы."
+    }
+
     private val client = OkHttpClient.Builder()
         .followRedirects(false)
         .connectTimeout(20, TimeUnit.SECONDS)
@@ -454,8 +459,9 @@ class AiService {
         userMessageHint: String = ""
     ): String {
         return buildString {
+            append(APP_CONTEXT_PROMPT)
             if (compactForLocal && ultraCompact) {
-                append("Ты — Omni, быстрый ИИ-помощник. Отвечай кратко и ясно.")
+                append(" Отвечай кратко и ясно.")
                 if (config.pluginDeviceControl && looksLikeToolOrScreenQuery(userMessageHint)) {
                     append(" Теги действий (в начале ответа): ")
                     append("[[ACTION:FLASHLIGHT_ON/OFF]] [[ACTION:OPEN_APP:Имя]] [[ACTION:ALARM:HH:MM]] [[ACTION:TIMER:сек]] [[ACTION:VOLUME:0-100]] [[ACTION:BATTERY]] [[ACTION:SETTINGS]] [[ACTION:SEARCH:запрос]] [[ACTION:TAP_TEXT:текст]] [[ACTION:TYPE_TEXT:текст]] [[ACTION:SCROLL:DOWN/UP]] [[ACTION:SANDBOX_SH:ls]] [[ACTION:SANDBOX_JS:code]] [[ACTION:SANDBOX_WRITE:file|text]] [[ACTION:SANDBOX_READ:file]]")
@@ -466,6 +472,7 @@ class AiService {
                 return@buildString
             }
 
+            append("\n\n")
             append(config.systemPrompt)
             if (config.pluginDeviceControl) {
                 if (compactForLocal) {

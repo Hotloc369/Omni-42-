@@ -23,6 +23,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - uses: android-actions/setup-android@v3
+        continue-on-error: true
       - uses: gradle/actions/setup-gradle@v4
       - name: Verify navigation
         run: |
@@ -31,7 +33,10 @@ jobs:
           javac -d "$RUNNER_TEMP/check" app/src/main/java/com/example/adapted/*.java tools/HubCheck.java
           java -ea -cp "$RUNNER_TEMP/check" HubCheck
       - name: Install Android SDK and NDK
-        run: sdkmanager "platforms;android-36.1" "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018"
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/16.0/bin/sdkmanager"
+          test -x "$sdkmanager"
+          "$sdkmanager" "platforms;android-36.1" "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018"
       - name: Build native libraries
         run: |
           cd "$ROOT"

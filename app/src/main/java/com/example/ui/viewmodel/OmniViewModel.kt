@@ -521,7 +521,7 @@ open class OmniViewModel @JvmOverloads constructor(application: Application, pri
 
                     // Keep system prompt strictly static in fastLocalMode so llama.cpp KV-cache prefix hits 100%
                     val localBasePrompt = if (fastLocalMode || !isToolOrScreenQuery) {
-                        "Ты — Omni, быстрый ИИ-помощник на русском языке. Отвечай кратко, точно и без повторений."
+                        "${AiService.APP_CONTEXT_PROMPT} Отвечай кратко, точно и без повторений."
                     } else {
                         aiService.buildDeviceControlPrompt(
                             config = config,
