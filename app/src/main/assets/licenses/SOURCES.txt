@@ -1,0 +1,30 @@
+Omni 1.3 integration notes
+Orbit Assistant 0.8.5.0 (MPL 2.0), including Orbit Local: modules/orbit.
+Buddy Android 2.9.0 (Apache 2.0): modules/buddy. See third_party/README.md
+and its license files for additional components and source locations.
+Changes in this distribution: Android library builds, combined Application
+startup, merged manifests, scoped resources, internal service and navigation,
+provider and shortcut targets, component update and removal restrictions.
+The adapted helper classes below are now under com.example.adapted.
+Third-party projects retain their copyright and license notices.
+Supply the corresponding source with binary distributions.
+
+Omni 1.2 / third-party notices
+
+Orbit Assistant 0.8.5.0, lpnovi and contributors
+https://github.com/lpnovi/Orbit-Assistant
+Mozilla Public License 2.0. See Orbit-MPL-2.0.txt.
+OverlayAutoListen.java retained from Orbit. RoutineBranch.java reduced to
+span selection. Shortcuts.kt includes an adapted Kotlin version of
+OrbitRoutineTileService, opening the Omni panel instead of background execution.
+These files remain available under MPL-2.0 as source in this package.
+Distributors of the APK should provide the corresponding source to recipients.
+
+Buddy Android 2.9.0, ghorbelhamdi and contributors
+https://github.com/ghorbelhamdi/buddy-android
+Apache License 2.0. See Buddy-Apache-2.0.txt.
+Untrusted.java exposes the text helpers and omits Linux session integration.
+RouterLogin.kt adapts OpenRouterAuth.java for an ephemeral PKCE loopback server.
+The bubble docking, assist checks, control indicator and share drafts were
+implemented for Android Compose using the Buddy interactions as references.
+No Buddy Linux image, terminal, CLI agents or remote-control server are included.

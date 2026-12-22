@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">Omni</string>
+    <string name="overlay_title">Omni слушает</string>
+    <string name="ask_or_command_placeholder">Спросите или дайте команду</string>
+    <string name="default_model">gpt-6.2-sol</string>
+    <string name="open_settings">Настройки</string>
+    <string name="search_chats">Поиск</string>
+    <string name="my_commands">Мои команды</string>
+    <string name="voice_assistant">Голосовой ассистент</string>
+    <string name="chats_header">Чаты</string>
+    <string name="profile_header">Профиль</string>
+    <string name="ai_connection_title">Подключение ИИ</string>
+    <string name="provider_label">Провайдер</string>
+    <string name="api_key_label">API-ключ</string>
+    <string name="api_key_hint">Ключ хранится только на этом устройстве.</string>
+    <string name="model_label">Модель</string>
+    <string name="test_and_save">Проверить и сохранить</string>
+    <string name="assistant_section">Ассистент</string>
+    <string name="default_assistant">Ассистент по умолчанию</string>
+    <string name="command_permissions">Разрешения для команд</string>
+    <string name="overlay_permission_desc">Отображение поверх других приложений</string>
+    <string name="mic_permission_desc">Микрофон для распознавания голоса</string>
+    <string name="camera_permission_desc">Камера для фонарика</string>
+    <string name="accessibility_service_description">Позволяет ассистенту Omni читать элементы на экране и по вашей команде нажимать кнопки, прокручивать экран и вводить текст в приложениях.</string>
+</resources>

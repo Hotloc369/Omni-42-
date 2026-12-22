@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='utf-8'?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <uses-permission android:name="android.permission.VIBRATE" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+  <uses-permission android:name="android.permission.RECORD_AUDIO" />
+  <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+  <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+  <uses-permission android:name="android.permission.WAKE_LOCK" />
+  <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+  <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+  <uses-permission android:name="android.permission.READ_CALENDAR" />
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+  <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+  <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+  <queries>
+    <intent>
+      <action android:name="android.intent.action.MAIN" />
+      <category android:name="android.intent.category.HOME" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.MAIN" />
+      <category android:name="android.intent.category.LAUNCHER" />
+    </intent>
+    <intent>
+      <action android:name="android.speech.RecognitionService" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.TTS_SERVICE" />
+    </intent>
+  </queries>
+  <application>
+    <uses-native-library android:name="libcdsprpc.so" android:required="false" />
+    <activity android:name=".MainActivity" android:exported="false" android:launchMode="singleTop" android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+            </activity>
+    <activity android:name=".ChatActivity" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".AssistActivity" android:exported="true" android:excludeFromRecents="true" android:noHistory="true" android:taskAffinity="" android:theme="@android:style/Theme.NoDisplay" android:label="Omni · Buddy">
+      <intent-filter>
+        <action android:name="android.intent.action.ASSIST" />
+        <category android:name="android.intent.category.DEFAULT" />
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.intent.action.VOICE_COMMAND" />
+        <action android:name="android.speech.action.VOICE_SEARCH_HANDS_FREE" />
+        <category android:name="android.intent.category.DEFAULT" />
+      </intent-filter>
+    </activity>
+    <activity android:name=".ShortcutActivity" android:exported="false" android:excludeFromRecents="true" android:noHistory="true" android:taskAffinity="" android:theme="@android:style/Theme.NoDisplay" />
+    <activity android:name=".ShareActivity" android:exported="true" android:excludeFromRecents="true" android:label="Omni · Buddy" android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+      <intent-filter>
+        <action android:name="android.intent.action.SEND" />
+        <action android:name="android.intent.action.SEND_MULTIPLE" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="text/*" />
+        <data android:mimeType="image/*" />
+        <data android:mimeType="application/pdf" />
+        <data android:mimeType="*/*" />
+      </intent-filter>
+    </activity>
+    <activity android:name=".CheckActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".MonitorActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".TranscriptActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".AppPermissionsActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".OnPhoneActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".AddConnectionActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".ConnectionActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".ToolsActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".SkillsActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".GitHubActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".SchedulesActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".RoutinesActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".FilesActivity" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".OtherDevicesActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".StepsActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".BackgroundActivity" android:exported="false" android:launchMode="singleTop" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".BackupActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".StorageActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".SearchActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".McpServersActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".PhoneToolActivity" android:exported="false" android:excludeFromRecents="true" android:noHistory="false" android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    <activity android:name=".SetupActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".WaitingActivity" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".RulesActivity" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".TerminalActivity" android:exported="false" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode" android:windowSoftInputMode="adjustResize" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".BrowserActivity" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".SignInActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name=".OnboardingActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <provider android:name=".FilesProvider" android:authorities="com.aistudio.omniassistant.vrzk.buddy.files" android:exported="false" android:grantUriPermissions="true" />
+    <receiver android:name=".HiddenNotice" android:exported="false" />
+    <receiver android:name=".Updates" android:exported="false" />
+    <receiver android:name=".Schedules" android:exported="false" />
+    <receiver android:name=".Schedules$Boot" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+        <action android:name="android.intent.action.TIME_SET" />
+        <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+        <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+      </intent-filter>
+    </receiver>
+    <activity android:name=".WakeActivity" android:exported="false" android:excludeFromRecents="true" android:noHistory="true" android:showWhenLocked="true" android:turnScreenOn="true" android:taskAffinity="" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <service android:name=".BuddyService" android:exported="true" android:label="@string/service_label" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+      <intent-filter>
+        <action android:name="android.accessibilityservice.AccessibilityService" />
+      </intent-filter>
+      <meta-data android:name="android.accessibilityservice" android:resource="@xml/accessibility_config" />
+    </service>
+    <service android:name=".NotificationWatcher" android:exported="true" android:label="@string/rules_service_label" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+      <intent-filter>
+        <action android:name="android.service.notification.NotificationListenerService" />
+      </intent-filter>
+    </service>
+  </application>
+</manifest>

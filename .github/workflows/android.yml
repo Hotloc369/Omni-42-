@@ -1,0 +1,57 @@
+name: Omni Android
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare project or phone archive
+        run: |
+          if [ ! -f settings.gradle.kts ]; then
+            unzip -q Omni-1.3-Logo.zip -d "$RUNNER_TEMP/source"
+            echo "ROOT=$RUNNER_TEMP/source/Omni" >> "$GITHUB_ENV"
+          else
+            echo "ROOT=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Verify navigation
+        run: |
+          cd "$ROOT"
+          python3 tools/check.py
+          javac -d "$RUNNER_TEMP/check" app/src/main/java/com/example/adapted/*.java tools/HubCheck.java
+          java -ea -cp "$RUNNER_TEMP/check" HubCheck
+      - name: Install Android SDK and NDK
+        run: sdkmanager "platforms;android-36.1" "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018"
+      - name: Build native libraries
+        run: |
+          cd "$ROOT"
+          ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018" bash tools/prepare-native.sh
+      - name: Build one APK
+        run: |
+          cd "$ROOT"
+          bash gradlew :app:assembleDebug --stacktrace --no-configuration-cache
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          python3 tools/check.py "$apk"
+          apkanalyzer manifest print "$apk" > "$RUNNER_TEMP/merged.xml"
+          python3 tools/check.py "$apk" "$RUNNER_TEMP/merged.xml"
+          cp "$apk" "$RUNNER_TEMP/Omni-debug.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Omni-debug
+          path: ${{ runner.temp }}/Omni-debug.apk
+          if-no-files-found: error
+      - name: Unit tests
+        run: |
+          cd "$ROOT"
+          bash gradlew :app:testDebugUnitTest --stacktrace --no-configuration-cache

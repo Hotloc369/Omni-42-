@@ -1,0 +1,188 @@
+<?xml version='1.0' encoding='utf-8'?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.RECORD_AUDIO" />
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+  <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+  <uses-permission android:name="android.permission.CAMERA" />
+  <uses-permission android:name="android.permission.VIBRATE" />
+  <uses-permission android:name="android.permission.READ_CONTACTS" />
+  <uses-permission android:name="android.permission.READ_CALENDAR" />
+  <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+  <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+  <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+  <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+  <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+  <queries>
+
+    <package android:name="com.samsung.android.app.reminder" />
+    <intent>
+      <action android:name="android.speech.RecognitionService" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.MAIN" />
+      <category android:name="android.intent.category.LAUNCHER" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.PICK" />
+      <data android:mimeType="image/*" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.GET_CONTENT" />
+      <data android:mimeType="image/*" />
+    </intent>
+  </queries>
+  <application>
+    <activity android:name=".MainActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" android:launchMode="singleTop">
+      <intent-filter>
+        <action android:name="android.intent.action.ASSIST" />
+        <category android:name="android.intent.category.DEFAULT" />
+      </intent-filter>
+    </activity>
+    <activity android:name=".ChatActivity" android:exported="false" android:enableOnBackInvokedCallback="true" android:parentActivityName=".MainActivity" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".ShareToOrbitActivity" android:exported="true" android:excludeFromRecents="true" android:noHistory="true" android:label="Omni · Orbit" android:theme="@style/Theme.Orbit.Bridge">
+      <intent-filter>
+        <action android:name="android.intent.action.SEND" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="text/*" />
+        <data android:mimeType="image/*" />
+        <data android:mimeType="application/pdf" />
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.intent.action.SEND_MULTIPLE" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="image/*" />
+        <data android:mimeType="application/pdf" />
+        <data android:mimeType="text/*" />
+      </intent-filter>
+    </activity>
+    <activity android:name=".ProcessTextToOrbitActivity" android:exported="true" android:excludeFromRecents="true" android:noHistory="true" android:label="Omni · Orbit" android:theme="@style/Theme.Orbit.Bridge">
+      <intent-filter>
+        <action android:name="android.intent.action.PROCESS_TEXT" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="text/plain" />
+      </intent-filter>
+    </activity>
+    <activity android:name=".AttachmentViewerActivity" android:exported="false" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".DocumentViewerActivity" android:exported="false" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".ScreenSelectionActivity" android:exported="false" android:excludeFromRecents="true" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".AttachmentPickerActivity" android:exported="false" android:excludeFromRecents="true" android:theme="@style/Theme.Orbit.Bridge" />
+    <activity android:name=".CalendarPermissionActivity" android:exported="false" android:excludeFromRecents="true" android:theme="@style/Theme.Orbit.Bridge" />
+    <activity android:name=".SettingsActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".ThemeStudioActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".AiProvidersActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".LocalAiActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".OnboardingActivity" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".DiagnosticsActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".MemoryActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".OrbitVaultActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".OrbitVaultItemActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".OrbitVaultPickerActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".SmartVaultActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <provider android:name="com.google.mlkit.common.internal.MlKitInitProvider" android:authorities="${applicationId}.mlkitinitprovider" tools:node="remove" />
+    <activity android:name=".AppsActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".AppProfileActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".NotificationsActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".CapabilitiesActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".DeckActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".RoutinesActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".ExtensionsActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".RoutineTemplatesActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".CustomCommandsActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".CustomCommandEditorActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".RoutineEditorActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".RoutineBuilderActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".RoutineTriggersActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".RoutineRunHistoryActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".TimeTriggerEditorActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".LocationTriggerEditorActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".RemindersActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".SavedPlacesActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".UpdateActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".WhatsNewActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".RoadmapActivity" android:enableOnBackInvokedCallback="true" android:exported="false" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".OrbitLaunchSequenceActivity" android:exported="false" android:excludeFromRecents="true" android:theme="@style/Theme.Orbit" />
+    <activity android:name=".ChatGptSignInReturnActivity" android:exported="true" android:excludeFromRecents="true" android:noHistory="true" android:theme="@style/Theme.Orbit.Bridge">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data android:scheme="orbit-assistant" android:host="chatgpt-signin" />
+      </intent-filter>
+    </activity>
+    <activity android:name=".OrbitWidgetConfigureActivity" android:exported="true" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.Orbit">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+      </intent-filter>
+    </activity>
+    <activity android:name=".OrbitWidgetActionActivity" android:excludeFromRecents="true" android:exported="false" android:noHistory="true" android:theme="@style/Theme.Orbit.Bridge" />
+    <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.fileprovider" android:exported="false" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+    </provider>
+    <receiver android:name=".RoutineTriggerReceiver" android:exported="false" />
+    <receiver android:name=".LocationRoutineTriggerReceiver" android:exported="false" />
+    <receiver android:name=".ReminderReceiver" android:exported="false" />
+    <receiver android:name=".OrbitWidgetActionReceiver" android:exported="false" />
+    <receiver android:name=".OrbitLocalUninstallReceiver" android:exported="false" />
+    <receiver android:name=".AskOrbitWidgetProvider" android:exported="false">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/ask_orbit_widget_info" />
+    </receiver>
+    <receiver android:name=".RunRoutineWidgetProvider" android:exported="false">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/run_routine_widget_info" />
+    </receiver>
+    <receiver android:name=".QuickActionsWidgetProvider" android:exported="false">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/quick_actions_widget_info" />
+    </receiver>
+    <receiver android:name=".RoutineTriggerRescheduleReceiver" android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="android.intent.action.TIME_SET" />
+        <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+        <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+        <action android:name="android.location.MODE_CHANGED" />
+        <action android:name="android.location.PROVIDERS_CHANGED" />
+      </intent-filter>
+    </receiver>
+    <service android:name=".OrbitVoiceInteractionService" android:exported="true" android:label="Omni · Orbit" android:permission="android.permission.BIND_VOICE_INTERACTION">
+      <intent-filter>
+        <action android:name="android.service.voice.VoiceInteractionService" />
+      </intent-filter>
+      <meta-data android:name="android.voice_interaction" android:resource="@xml/voice_interaction_service" />
+    </service>
+    <service android:name=".OrbitSessionService" android:exported="true" android:permission="android.permission.BIND_VOICE_INTERACTION" />
+    <service android:name=".OrbitNotificationListenerService" android:label="Orbit notification intelligence" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+      <intent-filter>
+        <action android:name="android.service.notification.NotificationListenerService" />
+      </intent-filter>
+    </service>
+    <service android:name=".AskOrbitTileService" android:exported="true" android:icon="@drawable/ic_orbit_tile" android:label="Omni · Orbit" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+      <intent-filter>
+        <action android:name="android.service.quicksettings.action.QS_TILE" />
+      </intent-filter>
+    </service>
+    <service android:name=".OrbitRoutineTileService" android:exported="true" android:icon="@drawable/ic_routine_tile" android:label="Orbit Routine" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+      <intent-filter>
+        <action android:name="android.service.quicksettings.action.QS_TILE" />
+      </intent-filter>
+    </service>
+    <service android:name="com.orbit.assistant.local.OrbitLocalService" android:exported="false">
+      <intent-filter>
+        <action android:name="com.orbit.assistant.local.BIND" />
+      </intent-filter>
+    </service>
+  </application>
+</manifest>

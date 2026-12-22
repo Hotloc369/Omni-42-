@@ -1,0 +1,6 @@
+{
+  "name": "Omni Assistant",
+  "description": "Умный голосовой ИИ-ассистент с поддержкой любых API-ключей, голосовым управлением, оверлеем поверх приложений и управлением устройством.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
