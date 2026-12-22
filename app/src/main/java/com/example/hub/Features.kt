@@ -2,6 +2,57 @@ package com.example.hub
 
 internal data class Feature(val app: String, val page: String, val title: String) {
     val id get() = "$app/$page"
+    val category: String
+        get() = when (app to page) {
+            "Omni" to "SETTINGS",
+            "Omni" to "LOCAL_MODELS",
+            "Orbit" to "AiProviders",
+            "Orbit" to "LocalAi",
+            "Buddy" to "AddConnection",
+            "Buddy" to "OnPhone" -> "ИИ"
+
+            "Omni" to "Voice",
+            "Omni" to "Access",
+            "Orbit" to "Capabilities",
+            "Orbit" to "Apps",
+            "Orbit" to "Notifications",
+            "Buddy" to "AppPermissions" -> "Устройство"
+
+            "Omni" to "COMMANDS",
+            "Orbit" to "Routines",
+            "Orbit" to "RoutineTemplates",
+            "Orbit" to "CustomCommands",
+            "Orbit" to "RoutineTriggers",
+            "Orbit" to "RoutineRunHistory",
+            "Buddy" to "Schedules",
+            "Buddy" to "Routines" -> "Автоматизация"
+
+            "Omni" to "SANDBOX",
+            "Buddy" to "Main",
+            "Buddy" to "Tools",
+            "Buddy" to "Skills",
+            "Buddy" to "GitHub",
+            "Buddy" to "McpServers",
+            "Buddy" to "Rules",
+            "Buddy" to "Terminal",
+            "Buddy" to "Browser",
+            "Buddy" to "Background" -> "Агенты и инструменты"
+
+            "Orbit" to "ThemeStudio" -> "Оформление"
+
+            "Orbit" to "Memory",
+            "Orbit" to "OrbitVault",
+            "Orbit" to "SmartVault",
+            "Orbit" to "Reminders",
+            "Orbit" to "SavedPlaces",
+            "Buddy" to "Files",
+            "Buddy" to "OtherDevices",
+            "Buddy" to "Backup",
+            "Buddy" to "Storage",
+            "Buddy" to "Search" -> "Данные"
+
+            else -> "Чат и настройки"
+        }
 }
 
 internal val features = listOf(
@@ -44,5 +95,6 @@ internal val features = listOf(
     Feature("Buddy", "Search", "Поиск"),
     Feature("Buddy", "McpServers", "Серверы MCP"),
     Feature("Buddy", "Rules", "Правила"),
-    Feature("Buddy", "Terminal", "Терминал Linux")
+    Feature("Buddy", "Terminal", "Терминал Linux"),
+    Feature("Buddy", "Browser", "Встроенный браузер агента")
 )

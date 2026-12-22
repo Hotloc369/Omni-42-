@@ -22,13 +22,13 @@ def validate(documents):
     assert private, 'Orbit Local must be private'
     assert launcher==['com.example.MainActivity'],launcher
     routes=re.findall('Feature\\("(Orbit|Buddy)", "(\\w+)"',P('app/src/main/java/com/example/hub/Features.kt').read_text())
-    assert len(routes)==len(set(routes))==40
+    assert len(routes)==len(set(routes))==41
     for app,page in routes+[('Orbit','ShareToOrbit'),('Buddy','Share')]:
         ix=1 if app=='Orbit' else 2
         path=names[ix]+'.'+page+'Activity'
         assert path in activities,path
         assert (roots[ix]/'java'/(path.replace('.','/')+'.java')).exists(),path
-    print('OK: 40 internal pages, two share handlers, one launcher, private Orbit Local service')
+    print(f'OK: {len(routes)} internal pages, two share handlers, one launcher, private Orbit Local service')
 for folder in roots:
     for f in folder.rglob('*.xml'): E.parse(f)
 validate([(E.parse(d/'AndroidManifest.xml').getroot(),n) for d,n in zip(roots,names)])

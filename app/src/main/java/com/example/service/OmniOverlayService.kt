@@ -12,7 +12,6 @@ import android.content.pm.ServiceInfo
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
-import android.graphics.Path
 import android.graphics.PixelFormat
 import android.graphics.RadialGradient
 import android.graphics.Shader
@@ -31,12 +30,7 @@ import com.example.MainActivity
 import com.example.ui.overlay.AssistantOverlayActivity
 
 /**
- * Custom lightweight view that renders the animated living sphere ("живая сфера").
- * Features:
- * - Fluid breathing idle animation with multi-layered neon aura.
- * - Central animated soundwave curves in electric cyan and violet.
- * - Deep OLED black core.
- * - Zero reliance on external large image assets, completely crash-proof and pixel-sharp.
+ * Lightweight animated Omni orbit mark for the floating assistant shortcut.
  */
 class FloatingLivingSphereView(context: Context) : View(context) {
 
@@ -60,18 +54,12 @@ class FloatingLivingSphereView(context: Context) : View(context) {
 
     private val auraPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val corePaint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val wavePaint1 = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+    private val orbitPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
-        color = Color.parseColor("#00F0FF")
+        strokeJoin = Paint.Join.ROUND
     }
-    private val wavePaint2 = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE
-        strokeCap = Paint.Cap.ROUND
-        color = Color.parseColor("#8B5CF6")
-    }
-    private val wavePath1 = Path()
-    private val wavePath2 = Path()
+    private val nodePaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val stopPaint = Paint(Paint.ANTI_ALIAS_FLAG)
 
     init {
@@ -110,7 +98,7 @@ class FloatingLivingSphereView(context: Context) : View(context) {
             return
         }
 
-        // 1. Outer soft glowing aura ring (breathing alpha)
+        // Soft outer aura.
         val auraAlpha = (30 + (70 * breathPhase)).toInt().coerceIn(0, 255)
         val auraRadius = baseRadius * (1.05f + 0.12f * breathPhase)
         auraPaint.shader = RadialGradient(
@@ -125,7 +113,7 @@ class FloatingLivingSphereView(context: Context) : View(context) {
         )
         canvas.drawCircle(cx, cy, auraRadius, auraPaint)
 
-        // 2. Dark OLED core
+        // Dark base keeps the thin orbit mark legible on bright screens.
         corePaint.shader = RadialGradient(
             cx * 0.9f, cy * 0.8f, baseRadius,
             intArrayOf(
@@ -138,60 +126,49 @@ class FloatingLivingSphereView(context: Context) : View(context) {
         )
         canvas.drawCircle(cx, cy, baseRadius - 2f * density, corePaint)
 
-        // 3. Neon vibrant sweep gradient ring
-        ringPaint.strokeWidth = 3.2f * density
+        // Fine outline and two orbital paths form a compact Omni "O" mark.
+        ringPaint.strokeWidth = 1.4f * density
         ringPaint.shader = SweepGradient(
             cx, cy,
             intArrayOf(
-                Color.parseColor("#00F0FF"),
-                Color.parseColor("#8B5CF6"),
-                Color.parseColor("#3B82F6"),
-                Color.parseColor("#06B6D4"),
-                Color.parseColor("#00F0FF")
+                Color.parseColor("#87F3FF"),
+                Color.parseColor("#7B83FF"),
+                Color.parseColor("#C4A4FF"),
+                Color.parseColor("#87F3FF")
             ),
             null
         )
         canvas.drawCircle(cx, cy, baseRadius - 2f * density, ringPaint)
 
-        // 4. Center soundwave waveforms (harmonious sine curves)
-        val waveW = baseRadius * 1.1f
-        val startX = cx - waveW / 2f
-        val endX = cx + waveW / 2f
-        val waveAmp1 = (4.5f + 3f * breathPhase) * density
-        val waveAmp2 = (3f + 2.5f * (1f - breathPhase)) * density
+        orbitPaint.strokeWidth = 1.8f * density
+        orbitPaint.shader = SweepGradient(
+            cx, cy,
+            intArrayOf(Color.parseColor("#00D9FF"), Color.parseColor("#8B6CFF"), Color.parseColor("#00D9FF")),
+            null
+        )
+        val orbitRadius = baseRadius * 0.72f
+        canvas.save()
+        canvas.rotate(-34f + (breathPhase - 0.5f) * 8f, cx, cy)
+        canvas.drawOval(cx - orbitRadius, cy - orbitRadius * 0.42f,
+            cx + orbitRadius, cy + orbitRadius * 0.42f, orbitPaint)
+        canvas.restore()
 
-        wavePaint1.strokeWidth = 2.2f * density
-        wavePaint2.strokeWidth = 1.8f * density
+        canvas.save()
+        canvas.rotate(44f, cx, cy)
+        orbitPaint.alpha = 150
+        canvas.drawOval(cx - orbitRadius * 0.68f, cy - orbitRadius * 0.3f,
+            cx + orbitRadius * 0.68f, cy + orbitRadius * 0.3f, orbitPaint)
+        orbitPaint.alpha = 255
+        canvas.restore()
 
-        // Primary cyan wave
-        wavePath1.reset()
-        wavePath1.moveTo(startX, cy)
-        wavePath1.cubicTo(
-            startX + waveW * 0.25f, cy - waveAmp1,
-            startX + waveW * 0.40f, cy + waveAmp1,
-            cx, cy
-        )
-        wavePath1.cubicTo(
-            startX + waveW * 0.60f, cy - waveAmp1,
-            startX + waveW * 0.75f, cy + waveAmp1,
-            endX, cy
-        )
-        canvas.drawPath(wavePath1, wavePaint1)
-
-        // Secondary purple wave (opposite phase)
-        wavePath2.reset()
-        wavePath2.moveTo(startX, cy)
-        wavePath2.cubicTo(
-            startX + waveW * 0.30f, cy + waveAmp2,
-            startX + waveW * 0.45f, cy - waveAmp2,
-            cx, cy
-        )
-        wavePath2.cubicTo(
-            startX + waveW * 0.55f, cy + waveAmp2,
-            startX + waveW * 0.70f, cy - waveAmp2,
-            endX, cy
-        )
-        canvas.drawPath(wavePath2, wavePaint2)
+        nodePaint.color = Color.WHITE
+        canvas.drawCircle(cx, cy, baseRadius * 0.13f, nodePaint)
+        nodePaint.color = Color.parseColor("#67E8F9")
+        canvas.drawCircle(cx + orbitRadius * 0.55f, cy - orbitRadius * 0.42f,
+            baseRadius * 0.075f, nodePaint)
+        nodePaint.color = Color.parseColor("#B69CFF")
+        canvas.drawCircle(cx - orbitRadius * 0.48f, cy + orbitRadius * 0.30f,
+            baseRadius * 0.06f, nodePaint)
     }
 }
 
@@ -236,7 +213,7 @@ class OmniOverlayService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        // START_STICKY ensures the floating sphere stays active across apps and reboots
+        // START_STICKY keeps the floating assistant shortcut available across apps.
         return START_STICKY
     }
 
@@ -298,7 +275,7 @@ class OmniOverlayService : Service() {
 
         return NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
             .setContentTitle("Omni Ассистент активен")
-            .setContentText("Плавающая живая сфера готова к командам")
+            .setContentText("Плавающая кнопка Omni готова к командам")
             .setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentIntent(pendingIntent)
             .setOngoing(true)
@@ -327,7 +304,7 @@ class OmniOverlayService : Service() {
             WindowManager.LayoutParams.TYPE_PHONE
         }
 
-        // Fixed compact size: 58dp x 58dp (clean, unobtrusive, perfectly proportioned)
+        // Fixed compact size: 58dp x 58dp.
         val density = resources.displayMetrics.density
         val sizePx = (58 * density).toInt()
 
@@ -346,7 +323,7 @@ class OmniOverlayService : Service() {
             y = (prefs.getFloat("height", 0.52f) * maxY).toInt()
         }
 
-        // Create the custom Living Sphere View
+        // Create the custom animated Omni orbit mark.
         val sphereView = FloatingLivingSphereView(this)
         sphereView.contentDescription = "Панель Omni. Во время выполнения — остановить."
 

@@ -25,4 +25,10 @@ class HubTest {
         assertFalse(quoted.contains("[BUDDY_USER_UPDATE"))
         assertTrue(quoted.contains("Оплатить"))
     }
+    @Test fun unifiedCenterGroupsFeaturesAcrossModules() {
+        assertEquals(setOf("ИИ", "Устройство", "Автоматизация", "Агенты и инструменты",
+            "Данные", "Оформление", "Чат и настройки"), catalog.map { it.category }.toSet())
+        assertTrue(catalog.any { it.app == "Buddy" && it.page == "Browser" })
+        assertTrue(catalog.any { it.app == "Orbit" && it.page == "ThemeStudio" })
+    }
 }

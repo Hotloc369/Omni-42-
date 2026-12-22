@@ -87,10 +87,10 @@ fun Center(modifier: Modifier, vm: OmniViewModel, navigate: (Screen) -> Unit) {
     val store = remember(ctx) { ctx.getSharedPreferences("omni_center", Context.MODE_PRIVATE) }
     var stars by remember { mutableStateOf(store.getStringSet("stars", emptySet()).orEmpty().toSet()) }
     var recent by remember { mutableStateOf(store.getString("recent","").orEmpty().split('|')) }
-    var mode by rememberSaveable { mutableStateOf("Все") }
+    var category by rememberSaveable { mutableStateOf("Все") }
     var query by rememberSaveable { mutableStateOf("") }
     val visible = catalog.filter {
-        (mode == "Все" || it.app == mode || (mode == "Избранное" && it.id in stars)) &&
+        (category == "Все" || it.category == category || (category == "Избранное" && it.id in stars)) &&
             (it.title + " " + it.id).contains(query.trim(), ignoreCase = true)
     }.sortedBy { if (it.id in stars) -1 else recent.indexOf(it.id).let { i -> if (i < 0) 10 else i } }
     val state by LocalLlmManager.loadState.collectAsState()
@@ -98,21 +98,25 @@ fun Center(modifier: Modifier, vm: OmniViewModel, navigate: (Screen) -> Unit) {
     val ready = state as? LocalLlmLoadState.Ready
     val colors = MaterialTheme.colorScheme
     val scroll = rememberLazyListState()
-    LaunchedEffect(query,mode) { scroll.scrollToItem(0) }
+    LaunchedEffect(query,category) { scroll.scrollToItem(0) }
     Column(modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Центр функций", Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall)
+            Column(Modifier.weight(1f)) {
+                Text("Центр Omni", style = MaterialTheme.typography.headlineSmall)
+                Text("ИИ, управление телефоном, агенты и автоматизация",
+                    style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+            }
             TextButton(onClick = { navigate(Screen.CHAT) }) { Text("К чату") }
         }
         OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), singleLine = true,
             leadingIcon = { Icon(Icons.Default.Search, null) }, shape = MaterialTheme.shapes.large,
-            placeholder = { Text("Модели, расписание, Linux…") },
+            placeholder = { Text("Поиск функций Omni…") },
             trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) {
                 Icon(Icons.Default.Close, "Очистить")
             } })
         LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            items(listOf("Все","Omni","Orbit","Buddy","Избранное")) { tab ->
-                FilterChip(selected = mode == tab, onClick = { mode = tab }, label = { Text(tab) })
+            items(listOf("Все","ИИ","Устройство","Автоматизация","Агенты и инструменты","Данные","Оформление","Чат и настройки","Избранное")) { tab ->
+                FilterChip(selected = category == tab, onClick = { category = tab }, label = { Text(tab) })
             }
         }
         LazyColumn(state = scroll, verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -129,14 +133,10 @@ fun Center(modifier: Modifier, vm: OmniViewModel, navigate: (Screen) -> Unit) {
                     }
                 }
             }
-            if (visible.isEmpty()) item { Text(if (mode == "Избранное") "Нажмите звезду рядом с нужным разделом." else "Совпадений нет") }
+            if (visible.isEmpty()) item { Text(if (category == "Избранное") "Нажмите звезду рядом с нужным разделом." else "Совпадений нет") }
             items(visible,key = { it.id }) { f ->
                 val pinned = f.id in stars
-                val tint = when (f.app) {
-                    "Orbit" -> colors.tertiary
-                    "Buddy" -> colors.secondary
-                    else -> colors.primary
-                }
+                val tint = colors.primary
                 Surface(shape = MaterialTheme.shapes.large, color = colors.surfaceContainerLow) {
                     Row(Modifier.fillMaxWidth().clickable {
                         val ok = when {
@@ -152,7 +152,7 @@ fun Center(modifier: Modifier, vm: OmniViewModel, navigate: (Screen) -> Unit) {
                     }.padding(start = 16.dp, end = 4.dp, top = 9.dp, bottom = 9.dp),
                         verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text(f.app + if (f.id in recent) "  ·  Недавно" else "", color = tint, style = MaterialTheme.typography.labelMedium)
+                            Text(f.category + if (f.id in recent) "  ·  Недавно" else "", color = tint, style = MaterialTheme.typography.labelMedium)
                             Text(f.title, style = MaterialTheme.typography.titleMedium)
                         }
                         IconButton(onClick = {
