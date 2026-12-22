@@ -47,7 +47,7 @@ jobs:
           bash gradlew :app:assembleDebug --stacktrace --no-configuration-cache
           apk=app/build/outputs/apk/debug/app-debug.apk
           python3 tools/check.py "$apk"
-          apkanalyzer manifest print "$apk" > "$RUNNER_TEMP/merged.xml"
+          "$ANDROID_HOME/cmdline-tools/16.0/bin/apkanalyzer" manifest print "$apk" > "$RUNNER_TEMP/merged.xml"
           python3 tools/check.py "$apk" "$RUNNER_TEMP/merged.xml"
           cp "$apk" "$RUNNER_TEMP/Omni-debug.apk"
       - uses: actions/upload-artifact@v4
